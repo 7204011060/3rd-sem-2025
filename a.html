@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM Manipulation Example</title>
+  </head>
+  <body>
+    <h1>This is the Normal Heading (Tag)</h1>
+    <h1>Another H1 Tag Example</h1>
+
+    <h2 class="class-heading">Class Heading 1</h2>
+    <h2 class="class-heading">Class Heading 2</h2>
+
+    <h3 id="id-heading">This is the ID Heading</h3>
+
+    <script>
+      var normalHeading = document.getElementsByTagName("h1");
+      // If we use getElementsByTagName, it will return a collection
+      console.log(normalHeading);
+      // innerHTML will render the HTML content
+      normalHeading[0].innerHTML =
+        "<i>Heading has been changed by <u>DOM</u></i>";
+
+      var classHeading = document.getElementsByClassName("class-heading");
+      // innerText will render the text content only
+      console.log(classHeading);
+      classHeading[1].innerText =
+        "<i>Class Heading was changed by <u>DOM</u></i>";
+
+      var idHeading = document.getElementById("id-heading");
+      // Targeting single element, as id is unique
+      console.log(idHeading);
+      idHeading.style.color = "red";
+      idHeading.style.textAlign = "center";
+      idHeading.style.fontSize = "50px";
+      idHeading.style.backgroundColor = "lightblue";
+      idHeading.style.borderWidth = "20px";
+      idHeading.style.borderStyle = "ridge";
+      idHeading.style.borderColor = "yellow";
+
+      // CSS properties written in camelCase in JS
+      // Example: background-color → backgroundColor
+      //          border-width → borderWidth
+    </script>
+  </body>
+</html>
